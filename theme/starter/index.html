@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="@@DESCRIPTION@@">
+  <title>@@TITLE@@</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&amp;family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400;1,700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+  <script defer src="assets/math.js"></script>
+  <style>
+    @font-face {
+      font-family: "Hack Nerd Font";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("assets/fonts/font-8cba545f0ab36d8f.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: "Hack Nerd Font";
+      font-style: italic;
+      font-weight: 400;
+      font-display: swap;
+      src: url("assets/fonts/font-c54feb21d2296e11.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: "Hack Nerd Font";
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url("assets/fonts/font-add70efb723227c0.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: "Hack Nerd Font";
+      font-style: italic;
+      font-weight: 700;
+      font-display: swap;
+      src: url("assets/fonts/font-81f1b2b159e934f2.ttf") format("truetype");
+    }
+    html { font-size: 18px; color-scheme: light; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #fff;
+      color: #292c29;
+      font-family: "IBM Plex Sans", Arial, sans-serif;
+      font-weight: 400;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: 1100px; margin: 0 auto; padding: 60px 28px 80px; }
+    article > header { text-align: center; margin-bottom: 2.4em; }
+    h1 {
+      margin: 0;
+      font-size: 2.35em;
+      font-weight: 300;
+      line-height: 1.15;
+      letter-spacing: -.025em;
+    }
+    .subtitle {
+      margin: .7em 0 0;
+      color: #727872;
+      font-family: "IBM Plex Sans", Arial, sans-serif;
+      font-size: .92em;
+      line-height: 1.5;
+    }
+    h2 {
+      margin: 1.9em 0 .7em;
+      color: #252925;
+      font-size: 2rem;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -.015em;
+    }
+    h3 { margin: 1.6em 0 .7em; color: #252925; font-size: 1.5rem; font-weight: 600; line-height: 1.3; }
+    p { margin: 0 0 1.15em; }
+    a { color: #47764e; text-decoration: underline; text-decoration-color: #b3c8b6; text-underline-offset: .15em; }
+    a:visited { color: #627b66; }
+    a:hover { color: #2e5935; text-decoration-color: currentColor; }
+    a:focus-visible { outline: 2px solid #47764e; outline-offset: 4px; }
+    code {
+      font-family: "Hack Nerd Font", monospace;
+      font-size: .78em;
+      font-weight: normal;
+      color: #305342;
+    }
+    pre {
+      margin: 1.4em 0;
+      padding: 14px 16px;
+      border: 0;
+      border-radius: 6px;
+      background: #f6f8fa;
+      color: #1f2328;
+      color-scheme: light;
+      font-family: "Hack Nerd Font", monospace;
+      line-height: 1.5;
+      white-space: pre;
+      overflow-x: auto;
+      tab-size: 4;
+    }
+    pre:focus-visible { outline: 2px solid #0969da; outline-offset: 3px; }
+    pre code { display: block; padding: 0; border-radius: 0; background: none; color: inherit; font-weight: normal; line-height: 1.5; }
+    pre code::selection, pre code ::selection { background: #b6e3ff; color: #1f2328; }
+    pre .cpp-keyword, pre .cpp-builtin-type, pre .cpp-operator { color: #cf222e; }
+    pre .cpp-type { color: #953800; }
+    pre .cpp-function, pre .cpp-constructor { color: #6639ba; }
+    pre .cpp-number, pre .cpp-constant { color: #0550ae; }
+    pre .cpp-property, pre .cpp-parameter, pre .cpp-punctuation { color: #1f2328; }
+    pre .cpp-string, pre .cpp-character { color: #0a3069; }
+    pre .cpp-comment { color: #57606a; }
+    table { width: 100%; border-collapse: collapse; font-family: "IBM Plex Sans", Arial, sans-serif; font-size: .74em; line-height: 1.5; }
+    th, td { padding: .7em .65em; text-align: right; }
+    th:first-child, td:first-child { padding-left: 0; text-align: left; }
+    thead { border-bottom: 1px solid #dce2dc; }
+    tbody tr:last-child { border-bottom: 1px solid #dce2dc; }
+    td { font-variant-numeric: tabular-nums; }
+    .table-wrap { overflow-x: auto; }
+    .density-region { margin: 1.5em 0; }
+    .density-region img { display: block; width: 100%; height: auto; }
+    .density-proof > summary { font-family: inherit; font-size: 1em; color: #47764e; }
+    .density-proof[open] > summary { margin-bottom: 1em; }
+    .rejection-plot { width: 100%; max-width: 500px; margin: 1.5em auto; }
+    .rejection-plot img { display: block; width: 100%; height: auto; }
+    .comparison-plot { width: 100%; max-width: 880px; margin: 1.5em auto; }
+    .comparison-plot img { display: block; width: 100%; height: auto; }
+    .alias-plot { margin: 1.5em 0; }
+    .alias-plot svg { display: block; width: 100%; height: auto; }
+    .post-figure { margin: 1.5em 0; }
+    .post-figure img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+    .throughput-plot { margin: 1.5em 0; }
+    .throughput-plot img { display: block; width: 100%; height: auto; }
+    .ziggurat-plot {
+      position: relative;
+      left: 50%;
+      width: min(1100px, calc(100vw - 48px));
+      margin: 1.6em 0;
+      transform: translateX(-50%);
+    }
+    .ziggurat-plot img { display: block; width: 100%; height: auto; }
+    details { margin: 1em 0; }
+    summary { cursor: pointer; color: #596d5d; font-family: "IBM Plex Sans", Arial, sans-serif; font-size: .76em; }
+    .benchmark-note { color: #737a74; font-family: "IBM Plex Sans", Arial, sans-serif; font-size: .74em; line-height: 1.6; }
+    .benchmark-note code { font-size: .92em; }
+    .equation { margin: 1.7em 0; padding: .35em 0; overflow-x: auto; }
+    math, .katex { font-size: 1.03em; }
+    .equation .katex-display { margin: 0; min-width: max-content; }
+    .references { margin: 0; padding-left: 1.4em; }
+    .references li { margin-bottom: .85em; }
+    .cv-list ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .cv-list li {
+      position: relative;
+      min-height: 4.5rem;
+      padding: .85rem 0 .85rem 5rem;
+      border-bottom: 1px solid #dce2dc;
+    }
+    .cv-list li:first-child { border-top: 1px solid #dce2dc; }
+    .cv-list li > p { margin: 0; }
+    .cv-list li > p:first-child {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0 1rem;
+    }
+    .cv-list li > p:first-child img {
+      position: absolute;
+      top: .85rem;
+      left: 0;
+      width: 4rem;
+      height: 2.8rem;
+      object-fit: contain;
+    }
+    .cv-list li > p + p + p {
+      margin-top: .2rem;
+      color: #515951;
+      font-size: .92em;
+    }
+    .cv-date {
+      flex-shrink: 0;
+      color: #515951;
+      font-size: .85em;
+      font-variant-numeric: tabular-nums;
+    }
+    footer { margin-top: 3em; font-family: "IBM Plex Mono", monospace; font-size: .76em; color: #737a74; }
+    @media (max-width: 600px) {
+      main { padding: 32px 22px 56px; }
+      h1 { font-size: 2em; }
+      article > header { margin-bottom: 1.8em; }
+      .ziggurat-plot { width: calc(100vw - 32px); }
+      th, td { padding: .55em .4em; }
+      .cv-list li { padding-left: 3.6rem; }
+      .cv-list li > p:first-child { display: block; }
+      .cv-list li > p:first-child img { width: 2.8rem; }
+      .cv-date { display: block; }
+    }
+    @media print {
+      main { max-width: none; padding: 0; }
+      .ziggurat-plot { position: static; width: 100%; transform: none; }
+    }
+    html { scroll-behavior: smooth; }
+    article h1, article h2, article h3 { scroll-margin-top: 24px; }
+    #article-toc { display: none; position: fixed; z-index: 2; top: clamp(90px, 18vh, 180px); left: max(20px, calc(50% - 800px)); width: min(210px, calc(50vw - 590px)); max-height: calc(100vh - 220px); overflow-y: auto; color: #536257; font: 13px/1.45 "IBM Plex Sans", Arial, sans-serif; }
+    #article-toc[hidden] { display: none; }
+    #article-toc h2 { opacity: .2; transition: opacity 250ms ease; margin: 0 0 10px 12px; color: #596d5d; font: inherit; font-weight: 600; }
+    #article-toc ol { margin: 0; padding: 0; list-style: none; border-left: 1px solid #dce4dc; }
+    #article-toc li { position: relative; margin: 0; padding: 3px 0 3px 12px; }
+    #article-toc li.is-subsection { padding-left: 24px; }
+    #article-toc li::before { position: absolute; top: 11px; left: -3px; width: 5px; height: 5px; border-radius: 50%; background: #bcc8bd; content: ""; }
+    #article-toc li.is-current::before { background: #47764e; box-shadow: 0 0 0 2px #fff; }
+    #article-toc a { display: block; color: inherit; text-decoration: none; opacity: .2; transition: opacity 250ms ease, color 250ms ease; }
+    #article-toc li.is-current a { color: #47764e; opacity: .7; }
+    #article-toc:hover a, #article-toc:focus-within a, #article-toc:hover h2, #article-toc:focus-within h2 { opacity: 1; }
+    @media (min-width: 1440px) { #article-toc { display: block; } }
+    @media (hover: none) { #article-toc a, #article-toc li.is-current a, #article-toc h2 { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } #article-toc a, #article-toc h2 { transition: none; } }
+    @media print { #article-toc { display: none !important; } }
+  </style>
+</head>
+<body>
+  <nav id="article-toc" aria-label="Table of contents" hidden>
+    <h2>Contents</h2>
+    <ol></ol>
+  </nav>
+  <main>
+    <article>
+      <header>
+        <h1 id="@@TITLE_ID@@">@@HEADING@@</h1>
+@@SUBTITLE@@      </header>
+@@BODY@@
+    </article>
+  </main>
+  <script>
+    (() => {
+      const nav = document.getElementById("article-toc");
+      const list = nav.querySelector("ol");
+      const headings = [...document.querySelectorAll("article h1, article h2, article h3")];
+      const used = new Set([...document.querySelectorAll("[id]")].map(el => el.id));
+      const entries = headings.map(heading => {
+        if (!heading.id) {
+          const base = heading.textContent.trim().toLowerCase().normalize("NFKD")
+            .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "") || "section";
+          let id = base, suffix = 2;
+          while (used.has(id)) id = base + "-" + suffix++;
+          heading.id = id;
+          used.add(id);
+        }
+        const item = document.createElement("li");
+        if (heading.tagName === "H3") item.classList.add("is-subsection");
+        const link = document.createElement("a");
+        link.href = "#" + heading.id;
+        link.textContent = heading.textContent.trim();
+        item.append(link);
+        list.append(item);
+        return { heading, item, link };
+      });
+      if (!entries.length) return;
+      nav.hidden = false;
+      let scrollFrame = 0;
+      let scrollToken = 0;
+      const cancelScroll = () => {
+        scrollToken++;
+        if (scrollFrame) cancelAnimationFrame(scrollFrame);
+        scrollFrame = 0;
+      };
+      const interruptScroll = () => cancelScroll();
+      for (const type of ["wheel", "touchstart"]) {
+        window.addEventListener(type, interruptScroll, { passive: true });
+      }
+      window.addEventListener("keydown", event => {
+        if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " ", "Tab", "Escape"].includes(event.key)) interruptScroll();
+      });
+      window.addEventListener("popstate", interruptScroll);
+      nav.addEventListener("click", event => {
+        const link = event.target.closest("a[href^='#']");
+        if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const entry = entries.find(candidate => candidate.link === link);
+        if (!entry) return;
+        event.preventDefault();
+        cancelScroll();
+        try { if (location.hash !== link.hash) history.pushState(null, "", link.hash); } catch {}
+        const start = window.scrollY;
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const target = Math.min(maxScroll, Math.max(0, start + entry.heading.getBoundingClientRect().top - 24));
+        const distance = target - start;
+        const duration = Math.min(1000, 650 + Math.abs(distance) * .08);
+        const began = performance.now();
+        const token = scrollToken;
+        const arrive = () => {
+          if (!entry.heading.hasAttribute("tabindex")) {
+            entry.heading.setAttribute("tabindex", "-1");
+            entry.heading.addEventListener("blur", () => entry.heading.removeAttribute("tabindex"), { once: true });
+          }
+          entry.heading.focus({ preventScroll: true });
+          schedule();
+        };
+        if (Math.abs(distance) < 1) {
+          window.scrollTo({ top: target, behavior: "instant" });
+          arrive();
+          return;
+        }
+        const step = now => {
+          if (token !== scrollToken) return;
+          const progress = Math.min(1, (now - began) / duration);
+          const eased = progress < .5 ? 4 * progress ** 3 : 1 - ((-2 * progress + 2) ** 3) / 2;
+          window.scrollTo({ top: start + distance * eased, behavior: "instant" });
+          if (progress < 1) scrollFrame = requestAnimationFrame(step);
+          else {
+            scrollFrame = 0;
+            arrive();
+          }
+        };
+        scrollFrame = requestAnimationFrame(step);
+      });
+      let frame = 0;
+      const update = () => {
+        frame = 0;
+        let active = entries[0];
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        if (maxScroll <= 2) active = entries.find(entry => entry.link.hash === location.hash) || active;
+        else if (window.scrollY >= maxScroll - 2) active = entries[entries.length - 1];
+        else for (const entry of entries) {
+          if (entry.heading.getBoundingClientRect().top <= Math.min(160, window.innerHeight * .22)) active = entry;
+          else break;
+        }
+        for (const entry of entries) {
+          if (entry === active) {
+            entry.item.classList.add("is-current");
+            entry.link.setAttribute("aria-current", "location");
+          } else {
+            entry.item.classList.remove("is-current");
+            entry.link.removeAttribute("aria-current");
+          }
+        }
+      };
+      const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+      window.addEventListener("scroll", schedule, { passive: true });
+      window.addEventListener("resize", schedule, { passive: true });
+      window.addEventListener("load", schedule, { once: true });
+      window.addEventListener("hashchange", schedule);
+      document.fonts?.ready.then(schedule);
+      if ("ResizeObserver" in window) new ResizeObserver(schedule).observe(document.querySelector("article"));
+      update();
+    })();
+  </script>
+</body>
+</html>
